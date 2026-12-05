@@ -2,7 +2,7 @@
 import os
 
 # paths
-ZIP_KAGGLE = os.path.expanduser("/Downloads/archive.zip")
+ZIP_KAGGLE = os.path.expanduser("~/Desktop/ISEC/IC/TP IC/meta3_2023138741_2023153180/archive.zip")
 PASTA = os.path.dirname(os.path.abspath(__file__))
 DADOS = os.path.join(PASTA, "dados")
 IMAGENS = os.path.join(DADOS, "imagens")
