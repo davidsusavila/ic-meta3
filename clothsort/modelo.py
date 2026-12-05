@@ -67,13 +67,16 @@ def indices_balanceados(y, metodo="under", semente=c.SEMENTE):
 
 
 # ---------------------------------------------------------------- redes
-def construir_base():
-    """MobileNetV2 sem o classificador original, congelada."""
-    base = MobileNetV2(weights="imagenet", include_top=False, pooling="avg",
-                       input_shape=(c.LADO, c.LADO, 3))
+def construir_extrator(Rede=MobileNetV2):
+    """Rede pre-treinada sem o classificador original, congelada.
+    A base devolve 7x7x1280 (MobileNetV2); o AveragePooling2D 7x7 faz a media de
+    cada mapa e o Flatten transforma o resultado num vetor de 1280 features."""
+    base = Rede(weights="imagenet", include_top=False,
+                input_shape=(c.LADO, c.LADO, 3))
     base.trainable = False
-    return base
-
+    return Sequential([layers.Input((c.LADO, c.LADO, 3)), base,
+                       layers.AveragePooling2D(pool_size=(7, 7)),
+                       layers.Flatten()], name="extrator")
 
 def construir_topo(n_entradas, unidades=128, dropout=0.3, lr=1e-3,
                    ativacao="relu", l2=0.0):

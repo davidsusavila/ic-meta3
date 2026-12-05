@@ -16,7 +16,7 @@ for pasta in (DADOS, IMAGENS, RESULTADOS, MODELO):
 # valores da coluna articleType
 CLASSES = ["Tshirts", "Shirts", "Jeans", "Casual Shoes", "Socks"]
 LADO = 224 # nPixeis por lado da imagem
-SEMENTE = 42 # reprodutibilidade
+SEMENTE = 10 # reprodutibilidade
 
 ORCAMENTO = 36 # treinos por metodo
 EPOCAS_PESQUISA = 10 #epocas de cada treino durante a pesquisa
