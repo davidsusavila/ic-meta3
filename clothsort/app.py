@@ -25,11 +25,11 @@ def obter_modelo():
     caminho_modelo = os.path.join(prever.PASTA, "clothsort.keras")
     caminho_classes = os.path.join(prever.PASTA, "classes.json")
     if not (os.path.exists(caminho_modelo) and os.path.exists(caminho_classes)):
-        return None, None, None
+        return None, None, None, None, None 
     return prever.carregar()
 
 
-modelo, classes, lado = obter_modelo()
+modelo, classes, lado, R, limiar_dist = obter_modelo()
 
 if "historico" not in st.session_state:
     st.session_state.historico = []
@@ -78,25 +78,26 @@ for f in ficheiros:
         continue
 
     inicio = time.time()
-    prob = prever.classificar(modelo, classes, lado, imagem)
+    prob, dist, estranha = prever.classificar(modelo, classes, lado, R, limiar_dist, imagem)
     ms = 1000 * (time.time() - inicio)
 
     ordem = sorted(prob, key=prob.get, reverse=True)
     esq, dir_ = st.columns(2)
     esq.image(img_prep, caption=f.name)
-    dir_.metric("Classe prevista", NOMES.get(ordem[0], ordem[0]))
-    dir_.write(f"Confiança: **{prob[ordem[0]]:.1%}** · {ms:.0f} ms")
-    if prob[ordem[0]] < LIMIAR:
-        dir_.warning(
-            "Confiança baixa: a peça pode não pertencer a nenhuma das classes conhecidas."
-        )
+    if estranha or prob[ordem[0]] < LIMIAR:
+        dir_.metric("Classe prevista", "Peça não reconhecida")
+        dir_.warning("Esta imagem não se parece com nenhuma peça que o modelo conhece.")
+    else:
+        dir_.metric("Classe prevista", NOMES.get(ordem[0], ordem[0]))
+        dir_.write(f"Confiança: **{prob[ordem[0]]:.1%}** · {ms:.0f} ms")
     for k in ordem:
         dir_.progress(float(prob[k]), text=f"{NOMES.get(k, k)}: {prob[k]:.1%}")
     st.divider()
 
     registo = {
         "imagem": f.name,
-        "classe": NOMES.get(ordem[0], ordem[0]),
+        "classe": "Não reconhecida" if (estranha or prob[ordem[0]] < LIMIAR)
+                 else NOMES.get(ordem[0], ordem[0]),
         "confiança": f"{prob[ordem[0]]:.1%}",
     }
     if registo not in st.session_state.historico:
