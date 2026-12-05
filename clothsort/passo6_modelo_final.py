@@ -23,7 +23,7 @@ print("Configuração final:", UNID, DROP, LR, LOTE)
 
 f = ler_features()
 (Ft, yt), (Fv, yv) = f["treino"], f["validacao"]
-idx = indices_balanceados(yt, "under")
+idx = indices_balanceados(yt, "over")
 
 # ---- A. quantas epocas? ver o historico na validacao ----------------------------
 fixar_semente(c.SEMENTE)

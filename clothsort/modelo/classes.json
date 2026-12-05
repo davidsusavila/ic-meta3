@@ -1,0 +1,11 @@
+{
+  "classes": [
+    "Tshirts",
+    "Shirts",
+    "Jeans",
+    "Casual Shoes",
+    "Socks"
+  ],
+  "lado": 224,
+  "epocas_topo": 5
+}
