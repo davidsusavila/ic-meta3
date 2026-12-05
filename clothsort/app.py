@@ -113,20 +113,3 @@ st.caption(
     "O modelo foi treinado com fotografias de catálogo (fundo branco). "
     "Em fotografias do dia a dia pode errar mais. As imagens não são guardadas."
 )
-```[cite: 2, 15]
-
----
-
-### 2. Correr localmente e validar (Passos 8.4 e 8.5)
-
-Com o ambiente `ic-meta3` ativo, abre o terminal na pasta `clothsort` (ou executa pelo prompt do Conda) e corre[cite: 2]:
-
-```bash
-conda run -n ic-meta3 --no-capture-output streamlit run app.py
-```[cite: 2]
-
-* **Agora (antes do Passo 6):** já consegues abrir `http://localhost:8501`, testar o `file_uploader` / `camera_input`, ver o pré-processamento da imagem e confirmar o tratamento de ficheiros inválidos[cite: 2].
-* **Assim que o teu colega concluir o Passo 6:** pede-lhe os ficheiros `modelo/clothsort.keras` e `modelo/classes.json` (e umas fotos de teste) e coloca-os dentro de `clothsort/modelo/`. Depois faz os testes do Passo 8.5[cite: 2]:
-  * Testar `prever.py` na consola com uma imagem[cite: 2]:
-```bash
-conda run -n ic-meta3 python prever.py "caminho\da\imagem.jpg"
