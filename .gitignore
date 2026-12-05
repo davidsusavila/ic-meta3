@@ -1,3 +1,4 @@
 __pycache__/
 clothsort/dados/imagens/
+clothsort/dados/features.npz
 *.zip
