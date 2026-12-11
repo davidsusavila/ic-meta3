@@ -180,9 +180,9 @@ for f in ficheiros or []:
 
         for k in ordem:
             # so mostra as classes que nao aparecem como 0,0% (com 1 casa decimal,
-           # tudo abaixo de 0,05% seria escrito como 0,0%)
-           if prob[k] < 0.0005:
-               continue
+            # tudo abaixo de 0,05% seria escrito como 0,0%)
+            if prob[k] < 0.0005:
+                continue
             dir_.progress(
                 min(max(float(prob[k]), 0.0), 1.0),
                 text=f"{NOMES.get(k, k)}: {prob[k]:.1%}",
